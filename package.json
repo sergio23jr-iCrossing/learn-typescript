@@ -1,0 +1,22 @@
+{
+  "name": "learn-typescript",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A 10-week path from TypeScript beginner to advanced: lessons, exercises, type drills and homework.",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "week": "vitest",
+    "test": "vitest run",
+    "types": "node scripts/types.mjs",
+    "predict": "node scripts/predict.mjs",
+    "check:solutions": "node scripts/check-solutions.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.5",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.0"
+  }
+}
