@@ -9,6 +9,7 @@
   },
   "scripts": {
     "week": "vitest",
+    "check": "node scripts/check.mjs",
     "test": "vitest run",
     "types": "node scripts/types.mjs",
     "predict": "node scripts/predict.mjs",

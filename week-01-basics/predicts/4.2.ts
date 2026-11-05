@@ -1,11 +1,12 @@
 // 🔮 Predict 4.2
 // My prediction, written BEFORE running `npm run predict predicts/4.2.ts`:
 //   Type errors (which lines, and roughly what they say):
-//
+//    First Error is on averageB we are returning a string if (scores.length === 0)
 //   What node prints:
 //
-// Result: ✅ / ❌   If wrong, why:
-//
+// Result: ✅
+// Error 1: Type 'string' is not assignable to type 'number'.
+// Error 2: Property 'toFixed' does not exist on type 'number | "n/a"'.
 
 function averageA(scores: number[]) {
   if (scores.length === 0) return "n/a";

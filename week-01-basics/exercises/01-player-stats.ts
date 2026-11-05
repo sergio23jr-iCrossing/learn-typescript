@@ -12,15 +12,26 @@
 
 // TODO: describe the shape of a player. `{}` means "an object with no known properties",
 // so right now TS won't let you read `.goals` from a Player. Fixing that is step 1.
-export type Player = {};
+export type Player = {
+  name: string,
+  position: "FW" | "MF",
+  goals: number,
+  assists?: number
+};
 
 /**
  * Total goals scored by every player in the list.
  *   totalGoals([{ name: "Ana", position: "FW", goals: 3 }, { name: "Ben", position: "MF", goals: 1 }])  // 4
  *   totalGoals([])  // 0
  */
-export function totalGoals(players) {
-  throw new Error("Not implemented");
+export function totalGoals(players: Player[]): number {
+  let total = 0;
+
+  for (const player of players) {
+    total += player.goals;
+  }
+
+  return total;
 }
 
 /**
@@ -30,6 +41,15 @@ export function totalGoals(players) {
  *
  * Hover over `player.assists` once your type is written. What's its type, and why?
  */
-export function goalContributions(player) {
-  throw new Error("Not implemented");
+export function goalContributions(
+  player: {
+    name: string;
+    position: "FW" | "MF";
+    goals: number;
+    assists?: number;
+  }
+): number {
+  let total:number = 0
+  total = player.goals + (player.assists || 0)
+  return total
 }

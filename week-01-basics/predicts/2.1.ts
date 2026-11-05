@@ -1,13 +1,15 @@
 // 🔮 Predict 2.1
 // Write the type you think TypeScript gives each variable, BEFORE hovering:
-//   city:
-//   team:
-//   goals:
-//   isHome:
-//   scores:
-//   mixed:
+//   city: "Chicago"
+//   team: "Ballers"
+//   goals: number
+//   isHome: boolean
+//   scores: number[]
+//   mixed: (string | number)[]
 //
-// Result: ___ / 6   The one that surprised me, and why:
+// Result: 4 / 6   The one that surprised me, and why:
+// i got the first  one wrong becuase i didnt notice it was let variable
+// i also got the third one wrong becuase yes it is a boolean but it wil always be true 
 //
 
 let city = "Chicago";
