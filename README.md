@@ -57,7 +57,7 @@ Node and Vitest **strip types without checking them**. Code full of type errors 
 
 | Week | Topic | Status |
 | --- | --- | --- |
-| 01 | [Basics](week-01-basics/) | ⬜ |
-| 02 | Unions & narrowing | Coming next |
+| 01 | [Basics](week-01-basics/) | ✅  |
+| 02 | Unions & narrowing | ⬜ |
 
 Status key: ⬜ not started · 🟨 in progress · ✅ done · 🔁 needs review
