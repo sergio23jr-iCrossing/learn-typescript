@@ -14,7 +14,7 @@
 // so right now TS won't let you read `.goals` from a Player. Fixing that is step 1.
 export type Player = {
   name: string,
-  position: "FW" | "MF",
+  position: string,
   goals: number,
   assists?: number
 };
@@ -42,12 +42,7 @@ export function totalGoals(players: Player[]): number {
  * Hover over `player.assists` once your type is written. What's its type, and why?
  */
 export function goalContributions(
-  player: {
-    name: string;
-    position: "FW" | "MF";
-    goals: number;
-    assists?: number;
-  }
+  player: Player
 ): number {
   let total:number = 0
   total = player.goals + (player.assists || 0)

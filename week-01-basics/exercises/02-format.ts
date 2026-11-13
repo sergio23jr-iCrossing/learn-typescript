@@ -12,8 +12,9 @@
  *   formatMinute(45, 2)   // "45+2'"
  *   formatMinute(90, 0)   // "90'"   <- 0 added time shows nothing
  */
-export function formatMinute(minute, addedTime) {
-  throw new Error("Not implemented");
+export function formatMinute(minute: number, addedTime = 0): string {
+
+  return addedTime != 0 ? `${minute}+${addedTime}'` : `${minute}'`
 }
 
 /**
@@ -21,8 +22,8 @@ export function formatMinute(minute, addedTime) {
  *   formatScore(2, 1)         // "2-1"
  *   formatScore(2, 1, " : ")  // "2 : 1"
  */
-export function formatScore(home, away, separator) {
-  throw new Error("Not implemented");
+export function formatScore(home: number, away: number, separator?: string):string {
+  return separator ? `${home}${separator}${away}` : `${home}-${away}`
 }
 
 /**
@@ -30,6 +31,6 @@ export function formatScore(home, away, separator) {
  *   formatName("Ana", "Morgan")        // "Ana Morgan"
  *   formatName("Ana", "Morgan", true)  // "A. Morgan"
  */
-export function formatName(first, last, short) {
-  throw new Error("Not implemented");
+export function formatName(first:string, last:string, short=false): string {
+  return short ? `${first[0]}. ${last}` : `${first} ${last}`
 }

@@ -18,15 +18,15 @@ function describe(goals: number) {
   return goals > 0 ? "scored" : 0;
 }
 
-type City = unknown;
-type Team = unknown;
-type IsHome = unknown;
-type ThePlayer = unknown;
-type Pair = unknown;
-type Lineup = unknown;
-type Nothing = unknown;
-type Half = unknown;
-type Describe = unknown;
+type City = string;
+type Team = "Ballers";
+type IsHome = false;
+type ThePlayer = { name: string, goals: number };
+type Pair = number[];
+type Lineup = (string|number)[];
+type Nothing = null;
+type Half = (n: number) => number;
+type Describe = (goals: number) => "scored"|0;
 
 // ---- don't edit below ----
 

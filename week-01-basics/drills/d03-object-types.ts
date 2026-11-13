@@ -3,9 +3,9 @@
 // Replace each `unknown` with an object type so the code and checks below compile.
 // Read the example values carefully: which properties are always there, and which aren't?
 
-type Venue = unknown;
+type Venue = { name: string, city: string, capacity: number, roof?: boolean };
 
-type Match = unknown;
+type Match = { home: string, away: string, venue: Venue, score?: [number, number] };
 
 // ---- don't edit below ----
 

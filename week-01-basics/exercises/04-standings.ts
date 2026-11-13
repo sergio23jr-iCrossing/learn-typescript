@@ -18,7 +18,17 @@ export type Match = {
  *   team, played, won, drawn, lost, goalsFor, goalsAgainst, goalDiff, points
  * `team` is text; everything else is a number.
  */
-export type TableRow = {};
+export type TableRow = {
+  team: string,
+  played: number,
+  won: number,
+  drawn: number,
+  lost: number,
+  goalsFor: number,
+  goalsAgainst: number,
+  goalDiff: number,
+  points: number
+};
 
 /**
  * Build the league table from a list of results.
@@ -42,6 +52,67 @@ export type TableRow = {};
  * - `[...map.values()]` turns the Map's rows into an array you can `.sort()`.
  * - For sorting text, `a.localeCompare(b)` returns a negative/zero/positive number.
  */
-export function buildStandings(matches) {
-  throw new Error("Not implemented");
+function getRow(rows: Map<string, TableRow>, team: string): TableRow {
+  let row = rows.get(team);
+  if (!row) {
+    row = {
+      team,
+      played: 0,
+      won: 0,
+      drawn: 0,
+      lost: 0,
+      goalsFor: 0,
+      goalsAgainst: 0,
+      goalDiff: 0,
+      points: 0,
+    };
+    rows.set(team, row);
+  }
+  return row;
+}
+
+export function buildStandings(matches: Match[]): TableRow[] {
+  const rows = new Map<string, TableRow>();
+
+  for (const match of matches) {
+    const home = getRow(rows, match.home);
+    const away = getRow(rows, match.away);
+
+    home.played++;
+    away.played++;
+
+    home.goalsFor += match.homeGoals;
+    home.goalsAgainst += match.awayGoals;
+    away.goalsFor += match.awayGoals;
+    away.goalsAgainst += match.homeGoals;
+
+    if (match.homeGoals > match.awayGoals) {
+      home.won++;
+      home.points += 3;
+      away.lost++;
+    } else if (match.homeGoals < match.awayGoals) {
+      away.won++;
+      away.points += 3;
+      home.lost++;
+    } else {
+      home.drawn++;
+      away.drawn++;
+      home.points += 1;
+      away.points += 1;
+    }
+  }
+
+  const table = [...rows.values()];
+
+  for (const row of table) {
+    row.goalDiff = row.goalsFor - row.goalsAgainst;
+  }
+
+  return table.sort(
+    (a, b) =>
+      b.points - a.points ||
+      b.goalDiff - a.goalDiff ||
+      b.goalsFor - a.goalsFor ||
+      a.team.localeCompare(b.team)
+  );
 }

@@ -15,29 +15,29 @@ type Player = {
 const players: Player[] = [
   { name: "Ana", goals: 12, assists: 3 },
   { name: "Ben", goals: 4, assists: 9 },
-  { name: "Cam", goals: 0, asists: 1 },
+  { name: "Cam", goals: 0, assists: 1 }, //there was a typo here asists -> assists
 ];
 
 function totalGoals(list: Player[]): number {
   let total = 0;
-  for (const p of list) total += p.goal;
+  for (const p of list) total += p.goals;
   return total;
 }
 
 function headline(p: Player): string {
-  return p.name.toUppercase() + " has " + p.goals + " goals";
+  return p.name.toUpperCase() + " has " + p.goals + " goals"; // typo here too goal --> goals
 }
 
 function percent(part: number, whole: number): string {
   return ((part / whole) * 100).toFixed(1) + "%";
 }
 
-const share = percent("12", totalGoals(players));
+const share = percent(12, totalGoals(players)); // changed first perameter from string to number
 
 // `.find()` returns undefined when nothing matches. Give `topName` a sensible
 // fallback of "nobody" in that case. (Hint: `?.` and `??`.)
 const top = players.find((p) => p.goals > 20);
-const topName = top.name;
+const topName = top?.name || "nobody"; // added null check since null is possible 
 
 // ---- don't edit below ----
 

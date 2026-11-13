@@ -18,8 +18,20 @@
  * - `Number("x")` is NaN, and `Number("")` is 0 (!). Checking each part against a
  *   regular expression like /^\d+$/ (one or more digits) avoids both traps.
  */
-export function parseScore(input) {
-  throw new Error("Not implemented");
+export function parseScore(input: string): [number, number] {
+  const parts = input.split("-").map((part) => part.trim());
+
+  if (parts.length !== 2) {
+    throw new Error("Invalid score");
+  }
+
+  for (const part of parts) {
+    if (!/^\d+$/.test(part)) {
+      throw new Error("Invalid score");
+    }
+  }
+
+  return [Number(parts[0]), Number(parts[1])];
 }
 
 /**
@@ -27,6 +39,7 @@ export function parseScore(input) {
  *   goalDifference([2, 1])  // 1
  *   goalDifference([0, 3])  // -3
  */
-export function goalDifference(score) {
-  throw new Error("Not implemented");
+export function goalDifference(score:[number, number]) {
+  const [homeGoal, awayGoal] = score;
+  return homeGoal - awayGoal
 }

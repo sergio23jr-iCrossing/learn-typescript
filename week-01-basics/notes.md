@@ -1,6 +1,6 @@
 # Week 01 notes
 
-Started: ____  Finished: ____
+Started: Nov 5  Finished: Nov 12
 
 ## Predictions
 

@@ -4,23 +4,23 @@
 // Add parameter types so the errors go away and the checks pass.
 // You shouldn't need to annotate any return types: let TS infer them.
 
-function add(a, b) {
+function add(a:number, b:number) {
   return a + b;
 }
 
-function shout(message) {
+function shout(message:string) {
   return message.toUpperCase() + "!";
 }
 
-function isAdult(age) {
+function isAdult(age:number) {
   return age >= 18;
 }
 
-function initials(first, last) {
+function initials(first: string, last: string) {
   return first[0] + last[0];
 }
 
-function sumAll(numbers) {
+function sumAll(numbers:number[]) {
   let total = 0;
   for (const n of numbers) total += n;
   return total;
