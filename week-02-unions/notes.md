@@ -28,9 +28,10 @@ Your guesses go in the comment at the top of each file in `predicts/`.
 
 **1. What went wrong in each line of the original output:**
 
--
+- Originally Match was full of optional keys meaning that not all the info that was needed was aviable for each status
 
 **1. Why `scoreLine` broke, and what it should accept:**
+- After fixing Match scoreLine broke becuase it could accept any status object and not all have home and away goals. it should have a switch case allowing all possible status to render the correct info
 
 **1. Why the fallback line in `renderCard` got a `never` error:**
 

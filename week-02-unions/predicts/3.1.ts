@@ -3,9 +3,12 @@
 //   Type errors (which lines, and roughly what they say):
 //
 //   What node prints:
+// upcoming: cant have score since it has status of scheduled
+// log: 67' 2-1
 //
 // Result:
-//
+// Object literal may only specify known properties, and 'score' does not exist in type '{ status: "scheduled"; kickoff: string; }'.
+// 67' 2-1
 
 type MatchState =
   | { status: "scheduled"; kickoff: string }

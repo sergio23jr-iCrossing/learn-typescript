@@ -1,10 +1,10 @@
 // 🔮 Predict 2.2
 // Write the type of the variable on each marked line, BEFORE hovering:
-//   A:
-//   B:
-//   C:
-//   D:
-//   E:
+//   A: Keeper
+//   B: Player
+//   C: Keeper
+//   D: Player
+//   E: Keeper
 //
 // Result: ___ / 5   The one that surprised me, and why:
 //
@@ -14,9 +14,9 @@ type Keeper = { name: string; saves: number };
 
 function stat(person: Player | Keeper, goals: number | number[] | undefined) {
   if ("saves" in person) {
-    person; // A
+    person; // A Keeper
   } else {
-    person; // B
+    person; // B Player
   }
 
   if (goals === undefined) return;

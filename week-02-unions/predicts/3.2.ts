@@ -4,7 +4,7 @@
 //
 //   What node prints:
 //
-// Result:
+// Result: Argument of type '{ status: "postponed"; reason: string; }' is not assignable to parameter of type 'never'.
 //
 
 // Also: what return type does TypeScript infer for badgeA? (Hover AFTER guessing.)

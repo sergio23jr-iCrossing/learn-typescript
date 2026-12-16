@@ -52,15 +52,15 @@ function q9(x: string | number) {
   throw new Error();
 }
 
-type Q1 = unknown;
-type Q2 = unknown;
-type Q3 = unknown;
-type Q4 = unknown;
-type Q5 = unknown;
-type Q6 = unknown;
-type Q7 = unknown;
-type Q8 = unknown;
-type Q9 = unknown;
+type Q1 = string | number;
+type Q2 = null;
+type Q3 = string;
+type Q4 = number;
+type Q5 = "D" | "L";
+type Q6 = "yellow" | "red";
+type Q7 = object | null
+type Q8 = any[]
+type Q9 = never
 
 // ---- don't edit below ----
 

@@ -10,12 +10,15 @@
 // 1. Loading data in a React component. You'll write this exact type at work.
 //    The status is "idle", "loading", "success" (with `data`: a list of player names)
 //    or "error" (with `message`: text). Use `status` as the discriminant.
-type FetchState = unknown;
+type FetchState = { status: "idle" } |
+{ status: "loading" } |
+{ status: "success", data: string[] } |
+{ status: "error", message: string };
 
 // 2. A booking in a match. Every booking has a `minute`. A red card also has `straight`:
 //    a boolean saying whether it was a straight red (true) or a second yellow (false).
 //    Use `color` as the discriminant: "yellow" or "red".
-type Booking = unknown;
+type Booking = { color: "yellow", minute: number, straight?: false } | { color: "red", minute: number, straight: boolean }
 
 // ---- don't edit below ----
 
@@ -56,4 +59,4 @@ function message(state: FetchState): string {
 }
 
 // Makes this file a module, so its names don't clash with other files.
-export {};
+export { };

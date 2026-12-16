@@ -6,6 +6,7 @@
  * shape as a React reducer: (state, action) => new state.
  */
 import type { MatchState } from "./03-match-state";
+import { assertNever } from "./03-match-state";
 
 /**
  * TODO: define `MatchEvent`, a discriminated union with `type` as the discriminant:
@@ -15,7 +16,12 @@ import type { MatchState } from "./03-match-state";
  *   - "fulltime": nothing else
  *   - "postpone": `reason` (text)
  */
-export type MatchEvent = unknown;
+export type MatchEvent =
+  { type: "kickoff" } |
+  { type: "goal", side: "home" | "away", minute: number } |
+  { type: "tick", minute: number } |
+  { type: "fulltime" } |
+  { type: "postpone", reason: string }
 
 /**
  * Apply one event to a match and return the NEW state. Never change the state you
@@ -42,8 +48,48 @@ export type MatchEvent = unknown;
  *   expected. Writing the new score right inside the returned object literal (or
  *   annotating a variable for it) gives TS that context.
  */
-export function applyEvent(state, event) {
-  throw new Error("Not implemented");
+export function applyEvent(state: MatchState, event: MatchEvent): MatchState {
+  switch (state.status) {
+    case "scheduled":
+      switch (event.type) {
+        case "kickoff":
+          return { status: "live", minute: 0, score: [0, 0] };
+        case "postpone":
+          return { status: "postponed", reason: event.reason };
+        case "goal":
+        case "tick":
+        case "fulltime":
+          throw new Error(`Can't apply ${event.type} to a ${state.status} match`);
+        default:
+          return assertNever(event);
+      }
+    case "live":
+      switch (event.type) {
+        case "goal": {
+
+          const [home, away] = state.score;
+          return {
+            status: "live",
+            minute: event.minute,
+            score: event.side === "home" ? [home + 1, away] : [home, away + 1]
+          }
+        }
+        case "tick":
+          return { status: "live", minute: event.minute, score: state.score }
+        case "fulltime":
+          return { status: "finished", score: state.score }
+        case "kickoff":
+        case "postpone":
+          throw new Error(`Can't apply ${event.type} to a ${state.status} match`);
+        default:
+          return assertNever(event);
+      }
+    case "finished":
+    case "postponed":
+      throw new Error(`Can't apply ${event.type} to a ${state.status} match`);
+    default:
+      return assertNever(state)
+  }
 }
 
 /**
@@ -57,6 +103,6 @@ export function applyEvent(state, event) {
  *
  * No events? Return `start` unchanged. Hint: a for...of loop works, and so does `.reduce()`.
  */
-export function replay(start, events) {
-  throw new Error("Not implemented");
+export function replay(start: MatchState, events: MatchEvent[]): MatchState {
+  return events.reduce((state, event) => applyEvent(state, event), start);
 }

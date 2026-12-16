@@ -21,8 +21,11 @@ type MatchState =
   | { status: "abandoned"; minute: number; reason: string };
 
 // TODO: write assertNever here.
+export function assertNever(value: never): never {
+  throw new Error(`Unhandled case: ${JSON.stringify(value)}`);
+};
 
-function badge(match: MatchState) {
+function badge(match: MatchState): string {
   switch (match.status) {
     case "scheduled":
       return match.kickoff;
@@ -30,6 +33,9 @@ function badge(match: MatchState) {
       return `${match.minute}'`;
     case "finished":
       return "FT";
+    case "abandoned":
+      return "ABD"
+    default: return assertNever(match);
   }
 }
 
@@ -40,13 +46,24 @@ function isOver(match: MatchState): boolean {
       return false;
     case "finished":
       return true;
+    case "abandoned":
+      return true
+    default: return assertNever(match);
   }
 }
 
 function describe(match: MatchState): string {
-  if (match.status === "scheduled") return `Kicks off at ${match.kickoff}`;
-  if (match.status === "live") return `Live, ${match.minute}'`;
-  return "Full time";
+  switch (match.status) {
+    case "scheduled":
+      return `Kicks off at ${match.kickoff}`
+    case "live":
+      return `Live, ${match.minute}'`
+    case "finished":
+      return "Full time";;
+    case "abandoned":
+      return `Abandoned after ${match.minute}' (${match.reason})`
+    default: return assertNever(match);
+  }
 }
 
 // ---- don't edit below ----
@@ -64,4 +81,4 @@ describe({ status: "abandoned", minute: 63, reason: "Floodlights" });
 isOver({ status: "abandoned", minute: 63, reason: "Floodlights" });
 
 // Makes this file a module, so its names don't clash with other files.
-export {};
+export { };

@@ -8,16 +8,19 @@
 
 // 1. Numbers get exactly one decimal place: 3 → "3.0". Text comes back as it is.
 function format(value: string | number): string {
-  return value.toFixed(1);
+  if ( typeof value === "number") return value.toFixed(1);
+  return `${Number(value).toFixed(1)}`
 }
 
 // 2. A missing name becomes "UNKNOWN". Anything else is uppercased.
 function shoutName(name: string | undefined): string {
-  return name.toUpperCase();
+  if ( typeof name === "string") return name.toUpperCase();
+  return "UNKNOWN"
 }
 
 // 3. Accept one name or a list of names, and always return a list.
 function toList(names: string | string[]): string[] {
+  if ( typeof names === "string") return names.split(",")
   return names;
 }
 
@@ -27,12 +30,14 @@ type Keeper = { name: string; saves: number };
 // 4. Players show their goals; keepers show their saves.
 //    toLine(ana) → "Ana: 12 goals",  toLine(sam) → "Sam: 40 saves"
 function toLine(person: Player | Keeper): string {
-  return `${person.name}: ${person.goals} goals`;
+  if ("goals" in person) return `${person.name}: ${person.goals} goals`
+  return `${person.name}: ${person.saves} saves`;
 }
 
 // 5. Show "–" for null only. A real 0 must still show as "0".
 //    (The type checker can't catch a mistake here. Think about which check you use.)
 function showSaves(saves: number | null): string {
+  if ( saves === null ) return "–"
   return saves.toString();
 }
 

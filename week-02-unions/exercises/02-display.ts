@@ -21,8 +21,16 @@
  * The parameter can be a string, a number, null or undefined.
  * Hint: Math.round(n * 10) / 10 rounds to 1 decimal place. String(...) turns it into text.
  */
-export function displayStat(value) {
-  throw new Error("Not implemented");
+export function displayStat(value: string | number | null | undefined): string {
+
+  if (value === null || value === undefined) return "–";
+  if (typeof value === "number") {
+    return String(Math.round(value * 10) / 10)
+  }
+
+  const trimmedString = value.trim();
+  if (trimmedString === "") return "–"
+  return trimmedString
 }
 
 /**
@@ -32,8 +40,11 @@ export function displayStat(value) {
  *   totalGoals([1, 0, 2])  // 3
  *   totalGoals([])         // 0
  */
-export function totalGoals(goals) {
-  throw new Error("Not implemented");
+export function totalGoals(goals: number | number[]): number {
+  if (Array.isArray(goals)) {
+    return goals.reduce((accumulator, current) => accumulator + current, 0);
+  }
+  return goals
 }
 
 /**
@@ -48,6 +59,7 @@ export function totalGoals(goals) {
  *
  * Both parameters are `number | null | undefined`.
  */
-export function goalRate(goals, matches) {
-  throw new Error("Not implemented");
+export function goalRate(goals: number | null | undefined, matches: number | null | undefined): string {
+  if ( goals == null || matches == null || matches === 0 ) return "–"
+  return displayStat(goals / matches)
 }

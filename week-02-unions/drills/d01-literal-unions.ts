@@ -7,13 +7,12 @@
 //    week that object properties always widen, even with `const`.)
 
 // The four positions: "GK", "DF", "MF" and "FW".
-type Position = unknown;
-
+type Position = "GK" |"DF" | "MF" | "FW";
 // A card is "yellow" or "red".
-type CardColor = unknown;
+type CardColor = "yellow" | "red";
 
 // A side of the pitch: "home" or "away".
-type Side = unknown;
+type Side = "home" | "away";
 
 type LineupEntry = { name: string; position: Position };
 
@@ -26,9 +25,9 @@ function sideName(side: Side, home: string, away: string) {
 }
 
 // Keep these values; change only how they're declared.
-let firstCard = "yellow";
-let attackingSide = "home";
-const lineup = [
+const firstCard = "yellow";
+const attackingSide = "home";
+const lineup:LineupEntry[] = [
   { name: "Ana", position: "FW" },
   { name: "Ben", position: "MF" },
 ];

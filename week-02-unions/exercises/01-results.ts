@@ -8,7 +8,7 @@
  */
 
 // TODO: replace `unknown` with a literal union.
-export type Result = unknown;
+export type Result = "W" | "D" | "L";
 
 /**
  * One match result, from one team's point of view.
@@ -16,16 +16,30 @@ export type Result = unknown;
  *   resultFor(1, 1)  // "D"
  *   resultFor(0, 3)  // "L"
  */
-export function resultFor(scored, conceded) {
-  throw new Error("Not implemented");
+export function resultFor(scored: number, conceded: number): Result {
+  switch ( Math.sign(scored - conceded) ) {
+    case 1:
+      return "W"
+    case -1:
+      return "L"
+    default:
+      return "D"
+  }
 }
 
 /**
  * League points for a result: W = 3, D = 1, L = 0.
  * Use a `switch`.
  */
-export function pointsFor(result) {
-  throw new Error("Not implemented");
+export function pointsFor(result: string): number {
+  switch (result){
+    case "W":
+      return 3
+    case "L":
+      return 0
+    default:
+      return 1
+  }
 }
 
 /**
@@ -35,8 +49,13 @@ export function pointsFor(result) {
  *   formGuide(["W", "D"])                           // "WD"
  *   formGuide(["W", "L", "D"], 2)                   // "LD"
  */
-export function formGuide(results, count) {
-  throw new Error("Not implemented");
+export function formGuide(results: Result[], count: number = 5): string {
+  let returnString = "";
+  const start = Math.max(0, results.length - count);
+  for (let i = start; i < results.length; i++) {
+    returnString += results[i];
+  }
+  return returnString;
 }
 
 /**
@@ -51,6 +70,14 @@ export function formGuide(results, count) {
  * Hint: `.toUpperCase()` still gives you a `string`. Without using `as`, how can you
  * prove to TypeScript that it's one of the three allowed letters?
  */
-export function toResult(letter) {
-  throw new Error("Not implemented");
+export function toResult(letter: string): Result | null {
+  const upper = letter.toUpperCase();
+  switch (upper) {
+    case "W":
+    case "D":
+    case "L":
+      return upper;
+    default:
+      return null;
+  }
 }
