@@ -1,6 +1,6 @@
 # Week 02 notes
 
-Started: ____  Finished: ____
+Started: ____  Finished: 12/16
 
 ## Predictions
 
